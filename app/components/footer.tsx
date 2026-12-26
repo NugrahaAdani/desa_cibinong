@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Mail, Phone } from "lucide-react";
 import { SiFacebook, SiInstagram, SiYoutube } from "react-icons/si";
+import logo from "@/app/assets/logo.webp";
 
 const socialChannels = [
   { name: "Instagram", Icon: SiInstagram },
@@ -16,29 +17,27 @@ export default function Footer() {
       <div className="mx-auto grid max-w-screen-2xl grid-cols-1 gap-10 px-6 py-12 sm:px-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr] lg:gap-14 lg:px-16 lg:py-16">
         <section aria-labelledby="footer-government" className="flex items-start gap-5">
           <Image
-            src="/images/logo.webp"
+            src={logo}
             alt="Lambang Desa Cibinong"
             width={80}
             height={96}
             className="h-20 w-16 shrink-0 object-contain"
           />
           <div>
-            <h2 id="footer-government" className="mb-4 text-xl font-bold">
+            <h2 id="footer-government" className="mb-4 text-lg font-bold">
               Pemerintah Desa Cibinong
             </h2>
-            <p className="max-w-lg leading-relaxed text-white/85">
-              Desa Cibinong, Kabupaten Purwakarta,
-              <br className="hidden sm:block" />
-              Provinsi Jawa Barat, Indonesia.
+            <p className="max-w-lg text-sm leading-relaxed text-white/85">
+              Desa Cibinong, Kec. Jatiluhur, Kabupaten Purwakarta, Jawa Barat 41152
             </p>
           </div>
         </section>
 
         <section aria-labelledby="footer-contact">
-          <h2 id="footer-contact" className="mb-4 text-xl font-bold">
+          <h2 id="footer-contact" className="mb-4 text-lg font-bold">
             Hubungi Kami
           </h2>
-          <ul className="space-y-3 text-white/85">
+          <ul className="space-y-3 text-white/85 text-sm">
             <li className="flex items-center gap-3">
               <Phone className="size-5 shrink-0" aria-hidden="true" />
               <span>08xx-xxxx-xxxx</span>
@@ -51,7 +50,7 @@ export default function Footer() {
         </section>
 
         <section aria-labelledby="footer-social">
-          <h2 id="footer-social" className="mb-4 text-xl font-bold">
+          <h2 id="footer-social" className="mb-4 text-lg font-bold">
             Media Sosial
           </h2>
           <ul className="flex flex-wrap gap-3">

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Plus_Jakarta_Sans, Poppins } from "next/font/google";
+import NavigationLoading from "./components/navigation-loading";
+import logo from "./assets/logo.webp";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -27,8 +29,8 @@ export const metadata: Metadata = {
   title: "Website Resmi Desa Cibinong Purwakarta",
   description: "Website Desa Cibinong",
   icons: {
-        icon: '/images/logo.webp',
-    },
+    icon: logo.src,
+  },
 };
 
 export default function RootLayout({
@@ -41,7 +43,10 @@ export default function RootLayout({
       lang="id"
       className={`${geistSans.variable} ${geistMono.variable} ${plusJakartaSans.variable} ${poppins.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col font-sans">{children}</body>
+      <body className="min-h-full flex flex-col font-sans">
+        {children}
+        <NavigationLoading />
+      </body>
     </html>
   );
 }
