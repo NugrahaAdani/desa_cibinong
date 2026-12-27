@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Mail, Phone } from "lucide-react";
 import { SiFacebook, SiInstagram, SiYoutube } from "react-icons/si";
-import logo from "@/app/assets/logo.webp";
+import logo from "@/app/assets/images/logo.webp";
 
 const socialChannels = [
   { name: "Instagram", Icon: SiInstagram },

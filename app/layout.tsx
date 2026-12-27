@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Plus_Jakarta_Sans, Poppins } from "next/font/google";
 import NavigationLoading from "./components/navigation-loading";
-import logo from "./assets/logo.webp";
+import logo from "./assets/images/logo.webp";
 import "./globals.css";
 
 const geistSans = Geist({

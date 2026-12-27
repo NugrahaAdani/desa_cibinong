@@ -1,5 +1,5 @@
 import { preload } from "react-dom";
-import background from "../assets/background.webp";
+import background from "../assets/images/background.webp";
 
 type BannerProps = {
   sectionTitle: string;

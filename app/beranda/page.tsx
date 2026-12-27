@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import Nav from "../components/nav";
 import Footer from "../components/footer";
-import background from "../assets/background.webp";
+import background from "../assets/images/background.webp";
 
 export default function Beranda() {
   const [isBackgroundLoaded, setIsBackgroundLoaded] = useState(false);

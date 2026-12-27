@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { BarChart3, Building2, ChevronRight, Landmark, Leaf, MapPinned, Network, Newspaper, Gem, Target, X, Menu, type LucideIcon,} from "lucide-react";
-import logo from "@/app/assets/logo.webp";
+import logo from "@/app/assets/images/logo.webp";
 
 type MenuIconName =
   | "target"
