@@ -11,27 +11,24 @@ export default function VisiMisi() {
       <section className="relative z-10 flex w-full flex-col items-center gap-8 bg-soft-background px-4 py-8 sm:px-6">
         <div className="w-full max-w-6xl rounded-3xl bg-white p-6 shadow-[0_2px_14px_4px_rgba(0,0,0,0.2)] sm:p-8">
           <div className="flex flex-col items-center">
-            <h2 className="mb-5 text-center font-poppins text-3xl font-bold text-dark-green">
+            <h2 className="mb-5 text-center font-poppins text-[22px] sm:text-3xl font-bold text-dark-green">
                 Visi
             </h2>
-            <div className="bg-golden-yellow h-[3px] w-22 -mt-5 mb-4"/>
+            <div className="bg-golden-yellow h-[2px] w-14 sm:w-18 -mt-5 mb-4"/>
           </div>
-          <p className="text-center text-lg leading-relaxed text-text-dark ">
-            Desa Cibinong memiliki visi, “Menuju Desa Cibinong Lebih Maju dan
-            Berpotensi”, yang diintegrasikan dengan keinginan bersama masyarakat
-            desa. Proses penyusunannya dilakukan secara partisipatif, mulai dari
-            tingkat dusun/RW sampai tingkat desa.
+          <p className="text-center text-[13px] sm:text-lg leading-relaxed text-text-dark">
+            Mewujudkan Desa Cibinong TENANG yang mandiri, Sejahtera dan berbudaya dengan menjunjung tinggi nilai-nilai gotong royong serta memaksimalkan potensi desa untuk kesejahteraan masyarakat.
           </p>
         </div>
 
         <div className="w-full max-w-6xl rounded-3xl bg-white p-6 shadow-[0_2px_14px_4px_rgba(0,0,0,0.2)] sm:p-8">
           <div className="flex flex-col items-center">
-            <h2 className="mb-5 text-center font-poppins text-3xl font-bold text-dark-green">
+            <h2 className="mb-5 text-center font-poppins text-[22px] sm:text-3xl font-bold text-dark-green">
                 Misi
             </h2>
-            <div className="bg-golden-yellow h-[3px] w-22 -mt-5 mb-4"/>
+            <div className="bg-golden-yellow h-[2px] w-14 sm:w-18 -mt-5 mb-4"/>
           </div>
-          <ol className="list-decimal space-y-3 pl-7 text-lg leading-relaxed text-text-dark">
+          <ol className="list-decimal space-y-3 pl-7 text-[13px] sm:text-lg leading-relaxed text-text-dark">
             <li>
               Menyelenggarakan pemerintahan desa yang transparan dan berkualitas
               dengan pelayanan maksimal kepada warga masyarakat.

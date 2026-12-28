@@ -1,43 +1,30 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
 import Nav from "../components/nav";
 import Footer from "../components/footer";
+import ParallaxBackground from "../components/parallax-background";
 import background from "../assets/images/background.webp";
 
 export default function Beranda() {
-  const [isBackgroundLoaded, setIsBackgroundLoaded] = useState(false);
-
   return (
     <main className="relative isolate">
-      <div className="fixed inset-0 z-0">
-        <Image
-          src={background}
-          alt=""
-          fill
-          preload
-          fetchPriority="high"
-          onLoad={() => setIsBackgroundLoaded(true)}
-          onError={() => setIsBackgroundLoaded(true)}
-          sizes="100vw"
-          className="z-0 object-cover"
-        />
-        <div className="absolute inset-0 bg-dark-green/30" />
-      </div>
+      <Nav transparentOnTop />
 
-      {!isBackgroundLoaded && (
-        <div
-          role="status"
-          aria-live="polite"
-          className="fixed inset-0 z-[200] flex items-center justify-center bg-dark-green text-white"
-        >
-          Memuat halaman...
-        </div>
-      )}
-
-      <section className="relative flex min-h-screen items-center justify-center">
-        <Nav transparentOnTop />
+      <section className="relative isolate flex min-h-screen items-center justify-center overflow-hidden">
+        <ParallaxBackground>
+          <Image
+            src={background}
+            alt=""
+            draggable={false}
+            fill
+            preload
+            unoptimized
+            fetchPriority="high"
+            sizes="100vw"
+            className="object-cover"
+          />
+        </ParallaxBackground>
         <div className="relative z-10 flex max-w-4xl flex-col items-center gap-5 px-6 text-center">
           <h1
             className="font-poppins text-2xl font-bold leading-tight text-white sm:text-4xl md:text-5xl"

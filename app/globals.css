@@ -28,6 +28,27 @@ body {
   color: var(--text-dark);
 }
 
+.village-map .maplibregl-cooperative-gesture-screen {
+  background-color: color-mix(in srgb, var(--dark-green) 30%, transparent);
+  color: #fff;
+  text-align: center;
+}
+
+@media (max-width: 767px) {
+  .village-map .maplibregl-cooperative-gesture-screen .maplibregl-desktop-message {
+    display: none !important;
+  }
+
+  .village-map .maplibregl-cooperative-gesture-screen .maplibregl-mobile-message {
+    display: block !important;
+  }
+}
+
+img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
 .shimmer {
   position: relative;
   overflow: hidden;
@@ -54,6 +75,22 @@ body {
 @keyframes shimmer {
   to {
     transform: translateX(100%);
+  }
+}
+
+.logo-loader-pulse {
+  display: block;
+  transform-origin: center;
+  animation: logo-loader-pulse 2.1s ease-in-out infinite;
+}
+
+@keyframes logo-loader-pulse {
+  0%,
+  100% {
+    transform: scale(0.95);
+  }
+  50% {
+    transform: scale(1.1);
   }
 }
 

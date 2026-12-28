@@ -19,6 +19,7 @@ export default function Footer() {
           <Image
             src={logo}
             alt="Lambang Desa Cibinong"
+            draggable={false}
             width={80}
             height={96}
             className="h-20 w-16 shrink-0 object-contain"

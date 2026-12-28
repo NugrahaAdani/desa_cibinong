@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { BarChart3, Building2, ChevronRight, Landmark, Leaf, MapPinned, Network, Newspaper, Gem, Target, X, Menu, type LucideIcon,} from "lucide-react";
+import { BarChart3, ChevronRight, Landmark, Leaf, MapPinned, Network, Newspaper, Gem, Target, X, Menu, type LucideIcon,} from "lucide-react";
 import logo from "@/app/assets/images/logo.webp";
 
 type MenuIconName =
@@ -12,7 +12,6 @@ type MenuIconName =
   | "landmark"
   | "organization"
   | "map"
-  | "building"
   | "leaf"
   | "gem"
   | "news"
@@ -37,8 +36,7 @@ const profileSections: { heading: string; items: MenuItem[] }[] = [
   {
     heading: "Wilayah",
     items: [
-      { title: "Peta Desa", description: "Letak dan batas wilayah", href: "/peta-desa", icon: "map" },
-      { title: "Fasilitas Umum", description: "Sarana untuk warga", href: "/fasilitas-umum", icon: "building" },
+      { title: "Peta Desa", description: "Letak sarana dan batas wilayah desa", href: "/peta-desa", icon: "map" },
     ],
   },
   {
@@ -71,7 +69,6 @@ function MenuIcon({ name, className = "size-6" }: { name: MenuIconName; classNam
     landmark: Landmark,
     organization: Network,
     map: MapPinned,
-    building: Building2,
     leaf: Leaf,
     gem: Gem,
     news: Newspaper,
@@ -211,6 +208,7 @@ export default function Nav({ transparentOnTop = false,}: {transparentOnTop?: bo
             <Image
               src={logo}
               alt="Logo Desa Cibinong"
+              draggable={false}
               width={64}
               height={64}
               className="h-14 w-14 object-contain"
@@ -273,6 +271,7 @@ export default function Nav({ transparentOnTop = false,}: {transparentOnTop?: bo
                   <Image
                     src={logo}
                     alt=""
+                    draggable={false}
                     width={40}
                     height={40}
                     className="size-10 object-contain"
