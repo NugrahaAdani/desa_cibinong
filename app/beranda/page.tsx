@@ -4,7 +4,6 @@ import Image from "next/image";
 import Nav from "../components/nav";
 import Footer from "../components/footer";
 import ParallaxBackground from "../components/parallax-background";
-import background from "../assets/images/background.webp";
 
 export default function Beranda() {
   return (
@@ -14,7 +13,7 @@ export default function Beranda() {
       <section className="relative isolate flex min-h-screen items-center justify-center overflow-hidden">
         <ParallaxBackground>
           <Image
-            src={background}
+            src="/images/background.png"
             alt=""
             draggable={false}
             fill

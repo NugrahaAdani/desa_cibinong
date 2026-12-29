@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { BarChart3, ChevronRight, Landmark, Leaf, MapPinned, Network, Newspaper, Gem, Target, X, Menu, type LucideIcon,} from "lucide-react";
-import logo from "@/app/assets/images/logo.webp";
 
 type MenuIconName =
   | "target"
@@ -206,7 +205,7 @@ export default function Nav({ transparentOnTop = false,}: {transparentOnTop?: bo
             className="flex items-center shrink-0 gap-1.5 text-white"
           >
             <Image
-              src={logo}
+              src="/images/logo.png"
               alt="Logo Desa Cibinong"
               draggable={false}
               width={64}
@@ -269,7 +268,7 @@ export default function Nav({ transparentOnTop = false,}: {transparentOnTop?: bo
               <div className="flex min-h-16 items-center justify-between border-b border-gray-100 px-4">
                 <div className="flex items-center gap-2">
                   <Image
-                    src={logo}
+                    src="/images/logo.png"
                     alt=""
                     draggable={false}
                     width={40}

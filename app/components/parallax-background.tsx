@@ -30,14 +30,14 @@ export default function ParallaxBackground({
       frame = window.requestAnimationFrame(() => {
         frame = 0;
 
-        if (reducedMotion.matches) {
-          image.style.transform = "translate3d(0, 0, 0)";
-          return;
-        }
-
         const isFixed = container.dataset.parallaxFixed === "true";
         const top = isFixed ? window.scrollY : container.getBoundingClientRect().top;
-        const offset = Math.max(-48, Math.min(48, -top * 0.12));
+        const motionScale = reducedMotion.matches ? 0.5 : 1;
+        const maxOffset = Math.max(36, container.clientHeight * 0.22) * motionScale;
+        const offset = Math.max(
+          -maxOffset,
+          Math.min(maxOffset, -top * 0.35 * motionScale),
+        );
         image.style.transform = `translate3d(0, ${offset}px, 0)`;
       });
     };
@@ -63,7 +63,7 @@ export default function ParallaxBackground({
     >
       <div
         ref={imageRef}
-        className={`absolute inset-x-0 -inset-y-[16%] ${imageSrc ? "bg-cover bg-center" : ""}`}
+        className={`absolute inset-x-0 -inset-y-[24%] ${imageSrc ? "bg-cover bg-center" : ""}`}
         style={{
           ...(imageSrc ? { backgroundImage: `url(${imageSrc})` } : {}),
           willChange: "transform",

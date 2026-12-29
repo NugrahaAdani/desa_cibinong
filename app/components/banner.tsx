@@ -1,19 +1,20 @@
 import { preload } from "react-dom";
-import background from "../assets/images/background.webp";
 import ParallaxBackground from "./parallax-background";
+
+const backgroundImage = "/images/background.png";
 
 type BannerProps = {
   sectionTitle: string;
 };
 
 export default function Banner({ sectionTitle }: BannerProps) {
-  preload(background.src, { as: "image", fetchPriority: "high" });
+  preload(backgroundImage, { as: "image", fetchPriority: "high" });
 
   return (
     <section
       className="relative isolate flex min-h-80 sm:min-h-70 items-center justify-center overflow-hidden px-6 pt-20 text-center"
     >
-      <ParallaxBackground imageSrc={background.src} />
+      <ParallaxBackground imageSrc={backgroundImage} />
       <div className="relative z-10 flex flex-col tracking-wide items-center text-white">
         <p
           className="font-poppins text-3xl font-normal leading-tight sm:text-4xl"

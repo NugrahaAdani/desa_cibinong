@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Plus_Jakarta_Sans, Poppins } from "next/font/google";
 import NavigationLoading from "./components/navigation-loading";
 import PreventImageDrag from "./components/prevent-image-drag";
-import logo from "./assets/images/logo.webp";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -30,7 +29,7 @@ export const metadata: Metadata = {
   title: "Website Resmi Desa Cibinong Purwakarta",
   description: "Website Desa Cibinong",
   icons: {
-    icon: logo.src,
+    icon: "/images/logo.png",
   },
 };
 

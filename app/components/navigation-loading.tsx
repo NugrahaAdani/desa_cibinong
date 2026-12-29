@@ -5,7 +5,6 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Loading from "./loading";
 import { preloadPageImages } from "./preload-page-images";
-import logo from "../assets/images/logo.webp";
 
 const MINIMUM_LOADING_TIME = 900;
 const MAXIMUM_LOADING_TIME = 8000;
@@ -113,7 +112,7 @@ export default function NavigationLoading() {
       >
         <span className="sr-only">Memuat beranda…</span>
         <Image
-          src={logo}
+          src="/images/logo.png"
           alt="Logo Desa Cibinong"
           width={112}
           height={112}

@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { Mail, Phone } from "lucide-react";
 import { SiFacebook, SiInstagram, SiYoutube } from "react-icons/si";
-import logo from "@/app/assets/images/logo.webp";
 
 const socialChannels = [
   { name: "Instagram", Icon: SiInstagram },
@@ -17,7 +16,7 @@ export default function Footer() {
       <div className="mx-auto grid max-w-screen-2xl grid-cols-1 gap-10 px-6 py-12 sm:px-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr] lg:gap-14 lg:px-16 lg:py-16">
         <section aria-labelledby="footer-government" className="flex items-start gap-5">
           <Image
-            src={logo}
+            src="/images/logo.png"
             alt="Lambang Desa Cibinong"
             draggable={false}
             width={80}
