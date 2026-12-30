@@ -4,7 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { BarChart3, ChevronRight, Landmark, Leaf, MapPinned, Network, Newspaper, Gem, Target, X, Menu, type LucideIcon,} from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { BarChart3, ChevronRight, HandHeart, HeartPulse, Landmark, Leaf, MapPinned, Network, Newspaper, Gem, Scale, Target, UsersRound, X, Menu, type LucideIcon,} from "lucide-react";
 
 type MenuIconName =
   | "target"
@@ -14,7 +15,11 @@ type MenuIconName =
   | "leaf"
   | "gem"
   | "news"
-  | "chart";
+  | "chart"
+  | "scale"
+  | "heart"
+  | "hands"
+  | "users";
 
 type MenuItem = {
   title: string;
@@ -33,14 +38,38 @@ const profileSections: { heading: string; items: MenuItem[] }[] = [
     ],
   },
   {
-    heading: "Wilayah",
+  heading: "Lembaga",
+  items: [
+    {
+      title: "Badan Permusyawaratan Desa (BPD)",
+      description: "Aspirasi dan pengawasan desa",
+      href: "/lembaga/bpd",
+      icon: "scale",
+    },
+    {
+      title: "Posyandu",
+      description: "Layanan kesehatan ibu dan anak",
+      href: "/lembaga/posyandu",
+      icon: "heart",
+    },
+    {
+      title: "PKK",
+      description: "Pemberdayaan keluarga",
+      href: "/lembaga/pkk",
+      icon: "hands",
+    },
+    {
+      title: "Karang Taruna Desa",
+      description: "Kegiatan sosial dan kepemudaan",
+      href: "/lembaga/karang-taruna",
+      icon: "users",
+    },
+  ],
+},
+  {
+    heading: "Wilayah & Potensi Desa",
     items: [
       { title: "Peta Desa", description: "Letak sarana dan batas wilayah desa", href: "/peta-desa", icon: "map" },
-    ],
-  },
-  {
-    heading: "Potensi Desa",
-    items: [
       { title: "Hasil dan Produk Desa", description: "Hasil dan Produk unggulan desa", href: "/produk-desa", icon: "gem" },
     ],
   },
@@ -53,12 +82,17 @@ const informationItems: MenuItem[] = [
 
 const informationSections = [{ heading: "Informasi", items: informationItems }];
 
-function Chevron({ desktop = false }: { desktop?: boolean }) {
+function Chevron({ desktop = false, expanded = false }: { desktop?: boolean; expanded?: boolean }) {
+  const rotation = desktop ? (expanded ? -90 : 90) : expanded ? 90 : 0;
   return (
-    <ChevronRight
+    <motion.span
       aria-hidden="true"
-      className={`ml-1.5 size-4 shrink-0 text-golden-yellow font-black transition-transform duration-200 ${desktop ? "rotate-90 group-hover/dropdown:-rotate-90" : "group-open:rotate-90"}`}
-    />
+      animate={{ rotate: rotation }}
+      transition={{ duration: desktop ? 0.18 : 0.21, ease: "easeInOut" }}
+      className="ml-1.5 inline-flex shrink-0 text-golden-yellow"
+    >
+      <ChevronRight className="size-4" strokeWidth={2} />
+    </motion.span>
   );
 }
 
@@ -72,7 +106,11 @@ function MenuIcon({ name, className = "size-6" }: { name: MenuIconName; classNam
     gem: Gem,
     news: Newspaper,
     chart: BarChart3,
-  };
+    scale: Scale,
+    heart: HeartPulse,
+    hands: HandHeart,
+    users: UsersRound,
+/*  */  };
   const Icon = icons[name];
   return <Icon className={className} strokeWidth={2} aria-hidden="true" />;
 }
@@ -95,8 +133,8 @@ function MenuCard({ item, pathname }: { item: MenuItem; pathname: string }) {
         <MenuIcon name={item.icon} />
       </span>
       <span className="min-w-0">
-        <span className="block font-bold leading-snug text-gray-900">{item.title}</span>
-        <span className="mt-1 block text-sm leading-snug text-gray-500">{item.description}</span>
+        <span className="block text-sm font-bold leading-snug text-gray-900">{item.title}</span>
+        <span className="mt-1 block text-xs leading-snug text-gray-500">{item.description}</span>
       </span>
     </Link>
   );
@@ -113,15 +151,20 @@ function Dropdown({
   pathname: string;
   compact?: boolean;
 }) {
+  const [isHovered, setIsHovered] = useState(false);
   const isActive = sections.some((section) => section.items.some((item) => isCurrentPath(pathname, item.href)));
 
   return (
-    <div className="group/dropdown relative flex self-stretch items-center">
+    <div
+      className="group/dropdown relative flex self-stretch items-center"
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+    >
       <span
         className={`flex items-center whitespace-nowrap rounded-lg px-3 py-2 font-semibold transition-colors lg:hover:text-golden-yellow ${isActive ? "text-golden-yellow" : "text-white"}`}
       >
         {label}
-        <Chevron desktop />
+        <Chevron desktop expanded={isHovered} />
       </span>
       <div
         className="fixed left-1/2 top-20 z-50 invisible w-[min(72rem,calc(100vw-2rem))] -translate-x-1/2 pt-3 pointer-events-none transition-[visibility] duration-0 delay-200 group-hover/dropdown:visible group-hover/dropdown:pointer-events-auto group-hover/dropdown:delay-0"
@@ -166,6 +209,8 @@ export default function Nav({ transparentOnTop = false,}: {transparentOnTop?: bo
   const isInformationPage = informationItems.some((item) => isCurrentPath(pathname, item.href));
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const shouldReduceMotion = useReducedMotion();
+  const motionDuration = shouldReduceMotion ? 0 : 0.28;
   const [mobileSectionOverride, setMobileSectionOverride] = useState<{
     pathname: string;
     section: "profile" | "information" | null;
@@ -252,17 +297,26 @@ export default function Nav({ transparentOnTop = false,}: {transparentOnTop?: bo
             <Menu />
         </button>
 
-        {isMobileMenuOpen && (
+        <AnimatePresence initial={false}>
+          {isMobileMenuOpen && (
           <>
-            <button
+            <motion.button
               type="button"
               aria-label="Tutup menu"
               onClick={() => setIsMobileMenuOpen(false)}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: motionDuration, ease: "easeInOut" }}
               className="fixed inset-0 z-40 bg-black/40 lg:hidden"
             />
-            <aside
+            <motion.aside
               id="mobile-navigation"
               aria-label="Menu navigasi"
+              initial={{ x: "-100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "-100%" }}
+              transition={{ duration: motionDuration, ease: "easeInOut" }}
               className="fixed inset-y-0 left-0 z-50 flex h-dvh w-[min(19rem,85vw)] flex-col overflow-y-auto bg-white text-dark-green shadow-2xl lg:hidden"
             >
               <div className="flex min-h-16 items-center justify-between border-b border-gray-100 px-4">
@@ -296,23 +350,33 @@ export default function Nav({ transparentOnTop = false,}: {transparentOnTop?: bo
                 >
                   Beranda
                 </Link>
-                <details
-                  className="group rounded-lg"
-                  open={expandedMobileSection === "profile"}
-                >
-                  <summary
-                    onClick={(event) => {
-                      event.preventDefault();
+                <section className="rounded-lg">
+                  <button
+                    type="button"
+                    aria-expanded={expandedMobileSection === "profile"}
+                    aria-controls="mobile-profile-items"
+                    onClick={() => {
                       setMobileSectionOverride({
                         pathname,
                         section: expandedMobileSection === "profile" ? null : "profile",
                       });
                     }}
-                    className="flex cursor-pointer list-none items-center justify-between rounded-lg px-3 py-2.5 focus:bg-soft-background [&::-webkit-details-marker]:hidden"
+                    className="flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left focus:bg-soft-background"
                   >
-                    Profil Desa <Chevron />
-                  </summary>
-                  <div className="flex flex-col pl-3">
+                    Profil Desa
+                    <Chevron expanded={expandedMobileSection === "profile"} />
+                  </button>
+                  <AnimatePresence initial={false}>
+                    {expandedMobileSection === "profile" && (
+                      <motion.div
+                        id="mobile-profile-items"
+                        initial={{ height: 0, opacity: 0, y: -12 }}
+                        animate={{ height: "auto", opacity: 1, y: 0 }}
+                        exit={{ height: 0, opacity: 0, y: -12 }}
+                        transition={{ duration: motionDuration, ease: "easeInOut" }}
+                        className="overflow-hidden"
+                      >
+                  <div className="pl-3">
                     {profileSections.map((section) => (
                       <section key={section.heading} className="py-1">
                         <h2 className="px-2 py-1 text-[10px] font-extrabold uppercase tracking-[0.12em] text-gray-400">
@@ -333,24 +397,37 @@ export default function Nav({ transparentOnTop = false,}: {transparentOnTop?: bo
                       </section>
                     ))}
                   </div>
-                </details>
-                <details
-                  className="group rounded-lg"
-                  open={expandedMobileSection === "information"}
-                >
-                  <summary
-                    onClick={(event) => {
-                      event.preventDefault();
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </section>
+                <section className="rounded-lg">
+                  <button
+                    type="button"
+                    aria-expanded={expandedMobileSection === "information"}
+                    aria-controls="mobile-information-items"
+                    onClick={() => {
                       setMobileSectionOverride({
                         pathname,
                         section: expandedMobileSection === "information" ? null : "information",
                       });
                     }}
-                    className="flex cursor-pointer list-none items-center justify-between rounded-lg px-3 py-2.5 focus:bg-soft-background [&::-webkit-details-marker]:hidden"
+                    className="flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left focus:bg-soft-background"
                   >
-                    Informasi <Chevron />
-                  </summary>
-                  <div className="flex flex-col pl-3">
+                    Informasi
+                    <Chevron expanded={expandedMobileSection === "information"} />
+                  </button>
+                  <AnimatePresence initial={false}>
+                    {expandedMobileSection === "information" && (
+                      <motion.div
+                        id="mobile-information-items"
+                        initial={{ height: 0, opacity: 0, y: -12 }}
+                        animate={{ height: "auto", opacity: 1, y: 0 }}
+                        exit={{ height: 0, opacity: 0, y: -12 }}
+                        transition={{ duration: motionDuration, ease: "easeInOut" }}
+                        className="overflow-hidden"
+                      >
+                  <div className="pl-3">
                     {informationItems.map((item) => (
                       <Link
                         key={item.title}
@@ -364,7 +441,10 @@ export default function Nav({ transparentOnTop = false,}: {transparentOnTop?: bo
                       </Link>
                     ))}
                   </div>
-                </details>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </section>
                 <Link
                   href="/aduan"
                   onClick={() => setIsMobileMenuOpen(false)}
@@ -374,9 +454,10 @@ export default function Nav({ transparentOnTop = false,}: {transparentOnTop?: bo
                   Aduan
                 </Link>
               </nav>
-            </aside>
-          </>
-        )}
+            </motion.aside>
+        </>
+          )}
+        </AnimatePresence>
       </nav>
     </header>
   );

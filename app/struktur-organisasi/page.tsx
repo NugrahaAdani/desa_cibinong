@@ -151,7 +151,7 @@ export default function Struktur() {
             <div className="mx-auto">
               <OfficialCard
                 {...kepalaDesa}
-                photo="/images/kades.webp"
+                photo="/images/kades.jpg"
                 featured
               />
             </div>

@@ -117,3 +117,12 @@ img {
   scrollbar-width: thin;
   scrollbar-color: #F4F0EB #26352d;
 }
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}

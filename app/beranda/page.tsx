@@ -35,7 +35,7 @@ export default function Beranda() {
             className="max-w-2xl text-sm font-bold leading-relaxed text-white"
             style={{ textShadow: "2px 2px 2px rgba(0, 0, 0, 1)" }}
           >
-            Portal informasi resmi Pemerintahan Desa Cibinong Purwakarta.
+            Portal informasi resmi Pemerintahan Desa Cibinong Kab.Purwakarta 
           </p>
         </div>
       </section>
