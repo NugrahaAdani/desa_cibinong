@@ -29,6 +29,7 @@ body {
 }
 
 .village-map .maplibregl-cooperative-gesture-screen {
+  z-index: 90 !important;
   background-color: color-mix(in srgb, var(--dark-green) 30%, transparent);
   color: #fff;
   text-align: center;

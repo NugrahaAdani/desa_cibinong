@@ -44,7 +44,7 @@ export default function Footer() {
             </li>
             <li className="flex items-center gap-3">
               <Mail className="size-5 shrink-0" aria-hidden="true" />
-              <span>email@desacibinong.id</span>
+              <span>ds.cibinong.jatiluhur@gmail.com</span>
             </li>
           </ul>
         </section>

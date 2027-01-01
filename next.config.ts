@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /* config options here */
-  allowedDevOrigins: ["192.168.100.106"],
+  allowedDevOrigins: ["192.168.100.101"],
   experimental: {
     agentFeedback: true,
   },

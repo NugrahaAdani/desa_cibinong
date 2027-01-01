@@ -17,7 +17,7 @@ export default function Aduan(){
 
                     <form className="mt-8 space-y-6">
                         <div>
-                            <label htmlFor="nama" className="mb-2 block text-base font-medium text-text-dark sm:text-lg">
+                            <label htmlFor="nama" className="mb-2 block text-base font-semibold text-text-dark sm:text-lg">
                                 Nama <span className="font-normal text-gray-500">(Opsional)</span>
                             </label>
                             <input
@@ -30,7 +30,7 @@ export default function Aduan(){
                         </div>
 
                         <div>
-                            <label htmlFor="email" className="mb-2 block text-base font-medium text-text-dark sm:text-lg">
+                            <label htmlFor="email" className="mb-2 block text-base font-semibold text-text-dark sm:text-lg">
                                 Email <span className="font-normal text-gray-500">(Opsional)</span>
                             </label>
                             <input
@@ -42,7 +42,7 @@ export default function Aduan(){
                         </div>
 
                         <div>
-                            <label htmlFor="subjek" className="mb-2 block text-base font-medium text-text-dark sm:text-lg">
+                            <label htmlFor="subjek" className="mb-2 block text-base font-semibold text-text-dark sm:text-lg">
                                 Subjek Pengaduan <span className="text-accent-red">*</span>
                             </label>
                             <input
@@ -55,7 +55,7 @@ export default function Aduan(){
                         </div>
 
                         <div>
-                            <label htmlFor="isi" className="mb-2 block text-base font-medium text-text-dark sm:text-lg">
+                            <label htmlFor="isi" className="mb-2 block text-base font-semibold text-text-dark sm:text-lg">
                                 Isi Pengaduan <span className="text-accent-red">*</span>
                             </label>
                             <textarea

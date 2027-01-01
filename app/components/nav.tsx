@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { BarChart3, ChevronRight, HandHeart, HeartPulse, Landmark, Leaf, MapPinned, Network, Newspaper, Gem, Scale, Target, UsersRound, X, Menu, type LucideIcon,} from "lucide-react";
 
@@ -209,6 +209,7 @@ export default function Nav({ transparentOnTop = false,}: {transparentOnTop?: bo
   const isInformationPage = informationItems.some((item) => isCurrentPath(pathname, item.href));
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const mobileNavigationRef = useRef<HTMLElement | null>(null);
   const shouldReduceMotion = useReducedMotion();
   const motionDuration = shouldReduceMotion ? 0 : 0.28;
   const [mobileSectionOverride, setMobileSectionOverride] = useState<{
@@ -231,6 +232,19 @@ export default function Nav({ transparentOnTop = false,}: {transparentOnTop?: bo
     window.addEventListener("scroll", updateScrollState, { passive: true });
     return () => window.removeEventListener("scroll", updateScrollState);
   }, []);
+
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+
+    const closeWhenClickedOutside = (event: PointerEvent) => {
+      if (event.target instanceof Node && !mobileNavigationRef.current?.contains(event.target)) {
+        setIsMobileMenuOpen(false);
+      }
+    };
+
+    document.addEventListener("pointerdown", closeWhenClickedOutside);
+    return () => document.removeEventListener("pointerdown", closeWhenClickedOutside);
+  }, [isMobileMenuOpen]);
 
   return (
     <header
@@ -312,6 +326,7 @@ export default function Nav({ transparentOnTop = false,}: {transparentOnTop?: bo
             />
             <motion.aside
               id="mobile-navigation"
+              ref={mobileNavigationRef}
               aria-label="Menu navigasi"
               initial={{ x: "-100%" }}
               animate={{ x: 0 }}
